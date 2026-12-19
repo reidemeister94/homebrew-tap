@@ -1,8 +1,8 @@
 class Fonia < Formula
   desc "Local multilingual speech-to-text CLI and warm daemon for Apple Silicon"
   homepage "https://github.com/reidemeister94/fonia"
-  url "https://github.com/reidemeister94/fonia/archive/refs/tags/v0.2.1.tar.gz"
-  sha256 "af7df49a441adb5545e1668339e67bbd883ed19242f23639b9771d32b3c677d6"
+  url "https://github.com/reidemeister94/fonia/archive/refs/tags/v0.2.2.tar.gz"
+  sha256 "2f27492b5043085db3b8e64c11e8e17cf6d9422a78b3aee0739a0a999d49120a"
   license "MIT"
 
   depends_on :macos
