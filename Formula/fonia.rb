@@ -1,0 +1,31 @@
+class Fonia < Formula
+  desc "Local multilingual speech-to-text CLI and warm daemon for Apple Silicon"
+  homepage "https://github.com/reidemeister94/fonia"
+  url "https://github.com/reidemeister94/fonia/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "75854201cd3dc9396fbf565829a24e927d151c6d6cb6de899efcffe20963d05f"
+  license "MIT"
+
+  depends_on :macos
+  depends_on arch: :arm64
+  depends_on "ffmpeg"
+  depends_on "portaudio"
+  depends_on "python@3.12"
+  depends_on "uv"
+
+  def install
+    python = Formula["python@3.12"].opt_bin/"python3.12"
+    uv = Formula["uv"].opt_bin/"uv"
+
+    system uv, "venv", "--python", python, libexec
+    system uv, "pip", "install",
+           "--python", libexec/"bin/python",
+           "--no-cache",
+           buildpath
+    bin.install_symlink libexec/"bin/fonia"
+  end
+
+  test do
+    assert_match "fonia #{version}", shell_output("#{bin}/fonia --version")
+    assert_match "cohere-transcribe-2.0-8bit", shell_output("#{bin}/fonia models")
+  end
+end
